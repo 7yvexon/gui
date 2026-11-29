@@ -421,7 +421,7 @@ export const PopoverTrigger = React.memo(
           data-state={getState(open)}
           {...rest}
           role={triggerRole}
-          tabIndex={rest.tabIndex ?? 0}
+          tabIndex={rest.tabIndex ?? (rest.asChild ? undefined : 0)}
           // @ts-ignore
           ref={composedTriggerRef}
           onPress={composeEventHandlers(rest.onPress as any, () => {
